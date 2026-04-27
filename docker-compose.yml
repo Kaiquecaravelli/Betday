@@ -1,0 +1,33 @@
+services:
+  betday:
+    build: .
+    image: betday:latest
+    container_name: betday
+    env_file:
+      - .env
+    volumes:
+      - ./reports:/app/reports
+      - ./.cache:/app/.cache
+    restart: "no"
+    command: ["today"]
+
+  # Loop continuo: roda `today` a cada 15 minutos. Use `docker compose up -d betday-loop`
+  # para deixar rodando 24/7 sem precisar de cron/systemd no host.
+  betday-loop:
+    build: .
+    image: betday:latest
+    container_name: betday-loop
+    env_file:
+      - .env
+    volumes:
+      - ./reports:/app/reports
+      - ./.cache:/app/.cache
+    restart: unless-stopped
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        echo "BETDAY loop iniciado (a cada 15 min)" &&
+        while true; do
+          node dist/cli.js today || true
+          sleep 900
+        done

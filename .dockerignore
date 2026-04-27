@@ -1,0 +1,12 @@
+node_modules
+dist
+.cache
+reports
+.env
+.env.local
+*.log
+.git
+.gitignore
+.DS_Store
+deploy/systemd
+README.md

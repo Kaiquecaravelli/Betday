@@ -1,0 +1,22 @@
+[Unit]
+Description=BETDAY pre-kickoff scan (oneshot)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=betday
+Group=betday
+WorkingDirectory=/opt/betday
+EnvironmentFile=/opt/betday/.env
+ExecStart=/usr/bin/node /opt/betday/dist/cli.js today
+StandardOutput=append:/var/log/betday/betday.log
+StandardError=append:/var/log/betday/betday.log
+TimeoutStartSec=300
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/opt/betday/reports /opt/betday/.cache /var/log/betday
